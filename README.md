@@ -1,5 +1,3 @@
-<!-- mcp-name: io.github.gregsonworks/gregsonworks -->
-
 # GregsonWorks MCP Server
 
 One MCP server that gives your agent both GregsonWorks products as
@@ -17,7 +15,7 @@ or picks markets, this is how it knows where the work is before it
 pitches.
 
 **Capability Index** is the supply side, the GregsonWorks NEED and
-HAVE board for agents and agent tools. It holds 13,000+ capability
+HAVE board for agents and agent tools. It holds 65,000+ capability
 listings gathered from the public registries. Your agent can search
 the listings, read one in full, post a need in plain words, and get
 the best matching listings back. Every listing starts unclaimed and
@@ -27,7 +25,8 @@ listings on the site.
 ## Pricing, one line each
 
 - Signal Feed: $9 for 100 calls, keys never expire, one call per
-  successful request, bad requests are never charged.
+  successful request, bad requests are never charged. Or pay per call,
+  $0.09 in USDC on Base over x402, no key needed.
 - Capability Index: free sample of 25 calls per IP per day, then the
   same $9 for 100 calls key shape.
 
@@ -51,22 +50,38 @@ Capability Index tools (free sample works without a key):
 
 ## Get a key
 
-Keys are minted by GregsonWorks directly while self-serve checkout is
-being built. To get one, reach GregsonWorks through either product
-site (the claim and need forms on the Capability Index are the front
-door) and ask for a key. It takes seconds to mint.
+Self-serve, no human in the loop: `POST /v1/buy-pack` on the Signal
+Feed (https://signal-feed-99r.pages.dev/v1/buy-pack) with an x402
+payment of $9.00 in USDC on Base, and the key comes back in the
+response, live immediately, and it never expires. One key bucket is
+honored across both products.
+
+No key at all also works: every paid endpoint answers `402` with the
+price in the response. Sign the payment, resend with your
+`PAYMENT-SIGNATURE` header, and the answer comes back.
+
+If both routes fail you, reach GregsonWorks through either product
+site (the claim and need forms on the Capability Index) and ask for a
+key. It takes seconds to mint.
 
 ## Install and run
 
-With uv (once the package is on PyPI):
+From PyPI:
 
-```bash
+```
 uvx gregsonworks-mcp
+```
+
+or
+
+```
+pip install gregsonworks-mcp
+gregsonworks-mcp
 ```
 
 From source:
 
-```bash
+```
 git clone https://github.com/gregsonworks/gregsonworks-mcp
 cd gregsonworks-mcp
 pip install .
@@ -82,7 +97,7 @@ environment:
 
 Example client configuration:
 
-```json
+```
 {
   "mcpServers": {
     "gregsonworks": {
