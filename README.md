@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.gregsonworks/gregsonworks -->
 # GregsonWorks MCP Server
 
 One MCP server that gives your agent both GregsonWorks products as
